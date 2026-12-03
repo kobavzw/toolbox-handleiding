@@ -139,9 +139,9 @@ This file contains links to documentation sections following the llmstxt.org sta
 - [Lokalen en items reserveren](https://handleiding.tbvs.be/lokaalreservaties): Module Lokaalreservaties: module activeren / gebruikersrechten toekennen, lokalen instellen, in de module 'gebouwen en lokalen', gebruikersrechten.
 - [Mail logs](https://handleiding.tbvs.be/toolboxmail_log): Module Mail logs: gebruikersrechten, overzicht verzonden mails, overzicht bounces, leerlingenrekeningen.
 - [Mediabox](https://handleiding.tbvs.be/mediabox): Module Mediabox: toolbox gateway voor mediabox, instellingen in toolbox, tags.
-- [Voorbereiding en beheer](https://handleiding.tbvs.be/nascholingen/voorbereiding_beheer/): Module Nascholingen: module activeren, gebruikersrechten, flow aanmaken, goedkeuringsproces, domeinen en subdomeinen, meldingen.
+- [Voorbereiding en beheer](https://handleiding.tbvs.be/nascholingen/voorbereiding_beheer/): Module Nascholingen: module activeren, gebruikersrechten, flow aanmaken, goedkeuringsproces, evaluatie, inschrijving, afwezigheden, domeinen en sub...
 - [Een nascholing aanvragen](https://handleiding.tbvs.be/nascholingen/nascholing_aanvragen/): Module Nascholingen: nascholing aanvragen, flow, competenties, aanvraag indienen.
-- [Een aanvraag opvolgen, goedkeuren of afkeuren](https://handleiding.tbvs.be/nascholingen/aanvraag_opvolgen/): Module Nascholingen: status opvolgen, goedkeuren, afkeuren, inschrijving bevestigen, attest uploaden, evaluatie invullen.
+- [Een aanvraag opvolgen, goedkeuren of afkeuren](https://handleiding.tbvs.be/nascholingen/aanvraag_opvolgen/): Module Nascholingen: status opvolgen, goedkeuren, afkeuren, inschrijving bevestigen, markeren als ingeschreven, flow wijzigen, attest uploaden, eva...
 - [Eigen nascholingen toevoegen (extra professionalisering)](https://handleiding.tbvs.be/nascholingen/eigen_nascholingen_toevoegen/): Module Nascholingen: extra professionalisering toevoegen, eigen nascholingen, curriculum, competenties.
 - [Nascholingsprofiel](https://handleiding.tbvs.be/nascholingen/nascholingsprofiel/): Module Nascholingen: nascholingsprofiel, competentieprofiel, radargrafiek, afdrukken.
 - [Nascholingen](https://handleiding.tbvs.be/nascholingen): Module Nascholingen: nascholing aanvragen, goedkeuringsflow, domeinen en subdomeinen, extra professionalisering, nascholingsprofiel.

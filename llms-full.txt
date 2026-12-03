@@ -7366,6 +7366,7 @@ Klik op **Processtap toevoegen** en vul in:
 - **Naam van de processtap** (verplicht), bv. "Goedkeuring directie" of "Goedkeuring bestuur".
 - **Goedkeuring vanaf minimumbedrag**: schakel deze schuifbalk in als deze stap enkel moet doorlopen worden wanneer de kostprijs van de aanvraag een bepaald bedrag bereikt. Vul in dat geval het **minimumbedrag** (€) in. Blijft de kostprijs van de aanvraag onder dit bedrag, dan wordt deze stap automatisch overgeslagen.
 - **Goedkeurders kunnen aanvraag bewerken tijdens goedkeuringsproces**: schakel dit in als de goedkeurder(s) van deze stap de gegevens van de aanvraag nog mogen wijzigen (bv. de kostprijs corrigeren) vooraleer ze goed of af te keuren.
+- **Goedkeurder mag de aanvraag naar een andere flow verplaatsen**: schakel dit in als de goedkeurder(s) van deze stap een aanvraag mogen doorschuiven naar een andere flow, bv. wanneer de aanvrager de verkeerde flow koos (zie [Een aanvraag naar een andere flow verplaatsen](../aanvraag_opvolgen#een-aanvraag-naar-een-andere-flow-verplaatsen)).
 - **Voeg goedkeurder toe**: zoek en selecteer één of meerdere personeelsleden die op deze stap een aanvraag mogen goedkeuren of afkeuren.
 
 Je kan meerdere processtappen toevoegen; ze worden na elkaar doorlopen. Een stap kan achteraf nog aangepast of verwijderd worden.
@@ -7374,9 +7375,27 @@ Je kan meerdere processtappen toevoegen; ze worden na elkaar doorlopen. Een stap
 Een flow met twee stappen: "Goedkeuring directie" (zonder minimumbedrag, dus altijd van toepassing) en "Goedkeuring bestuur" (met minimumbedrag 500 euro). Een aanvraag van 300 euro moet dan enkel door de directie goedgekeurd worden. Een aanvraag van 800 euro moet na goedkeuring door de directie ook nog door het bestuur goedgekeurd worden.
 :::
 
+#### Evaluatie
+
+Schakel **Evaluatie vragen na afloop van de nascholing** in als deelnemers na afloop een evaluatie moeten invullen. Deze instelling staat standaard aan. Zet je ze uit, dan krijgen deelnemers de knop **Evaluatie invullen** niet te zien en is ook het evaluatiesjabloon (zie verder) niet zichtbaar bij de flow. Evaluaties die eerder al werden ingediend, blijven raadpleegbaar.
+
+Na afloop van een nascholing ontvangen de deelnemers enkel een bericht over wat er van hen gevraagd wordt: de evaluatie, het aanwezigheidsattest of beide. Wordt er geen van beide gevraagd, dan wordt er geen bericht verstuurd.
+
 #### Aanwezigheidsattest
 
 Schakel **Aanwezigheidsattest is uploadbaar** in als deelnemers, nadat de nascholing is gevolgd, een aanwezigheidsattest moeten/mogen opladen bij hun deelname. Staat deze instelling uit, dan krijgen deelnemers deze mogelijkheid niet te zien.
+
+#### Inschrijving
+
+Schakel **Personeelslid moet zichzelf inschrijven (standaard bij goedkeuren)** in als personeelsleden zich in principe zelf moeten inschrijven voor nascholingen binnen deze flow. De schuifbalk **Personeelslid moet zichzelf inschrijven** staat dan bij de laatste goedkeuring automatisch aan. De goedkeurder kan dit per aanvraag nog wijzigen.
+
+#### Afwezigheden
+
+Schakel **Koppelen aan afwezigheden** in om de deelnemers van goedgekeurde nascholingen automatisch als afwezig te registreren in de module [Afwezigheden](/afwezigheden).
+
+- Bij het ingeven van de datums duidt de aanvrager aan welke **lesuren wegvallen**.
+- Zodra de nascholing volledig goedgekeurd is, worden de afwezigheden aangemaakt voor alle deelnemers, met als reden 'Nascholing via nascholingenmodule'.
+- Wijzigen nadien de deelnemers, de datums of de wegvallende lesuren, dan worden de afwezigheden mee aangepast. Wordt de nascholing verwijderd, dan vervallen de afwezigheden.
 
 #### Omschrijvingsjabloon
 
@@ -7384,7 +7403,7 @@ Dit is een tekst (met opmaak) die automatisch wordt ingevuld in het veld **Extra
 
 #### Evaluatiesjabloon
 
-Dit is het evaluatieformulier (met opmaak) dat een deelnemer moet invullen nadat de nascholing als "gevolgd" wordt gemarkeerd. Je kan hier bijvoorbeeld een aantal open vragen of aandachtspunten in kwijt die de school standaard aan personeelsleden wil voorleggen na afloop van een nascholing.
+Dit veld is enkel zichtbaar als **Evaluatie vragen na afloop van de nascholing** aan staat. Het is het evaluatieformulier (met opmaak) dat een deelnemer moet invullen nadat de nascholing als "gevolgd" wordt gemarkeerd. Je kan hier bijvoorbeeld een aantal open vragen of aandachtspunten in kwijt die de school standaard aan personeelsleden wil voorleggen na afloop van een nascholing.
 
 #### Flow archiveren of verwijderen
 
@@ -7447,10 +7466,10 @@ Een school wil dat de nascholingsverantwoordelijke steeds op de hoogte is van el
 
 Onder **Nascholingen => Beheer => Nascholingen** vindt een beheerder (recht **nascholing_beheer**) een volledig overzicht, ook van aanvragen waar hij zelf geen goedkeurder of deelnemer van is. Dit overzicht bestaat uit twee tabbladen:
 
-- **Aangevraagde nascholingen**: alle nascholingen, met filters op titel, aanvraagjaar, flow, status (*Aangevraagd*, *Goedgekeurd*, *Afgekeurd*, *Gevolgd*), periode en domein/subdomein. Per nascholing zie je de aanvrager, de datums, de status, de kostprijs en het aantal deelnemers. Van zodra een nascholing gevolgd is, zie je ook in één oogopslag hoeveel deelnemers hun evaluatie en/of attest al hebben ingediend (bv. "3/5"). Bovenaan het overzicht wordt de **totale kostprijs** van de gefilterde nascholingen opgeteld, handig als budgetopvolging.
+- **Aangevraagde nascholingen**: alle nascholingen, met filters op titel, aanvraagjaar, flow, status (*Aangevraagd*, *Afgekeurd*, *Gevolgd*, *Goedgekeurd*, *Klaar om in te schrijven*, *Klaar om te volgen*), inschrijving (*Ingeschreven*, *Nog niet ingeschreven*), periode en domein/subdomein. De status *Goedgekeurd* toont alle volledig goedgekeurde nascholingen, dus zowel *Klaar om in te schrijven* en *Klaar om te volgen* als *Gevolgd*. Per nascholing zie je de aanvrager, de datums, de status, de kostprijs en het aantal deelnemers. Bij goedgekeurde nascholingen staat naast de status ook of er al is **ingeschreven** (zie [Markeren als ingeschreven](../aanvraag_opvolgen#markeren-als-ingeschreven-beheerder)). Van zodra een nascholing gevolgd is, zie je ook in één oogopslag hoeveel deelnemers hun evaluatie en/of attest al hebben ingediend (bv. "3/5"), voor zover de flow daarom vraagt. Open je een nascholing en keer je met de terugknop van je browser terug naar het overzicht, dan blijven de filters en de pagina waarop je zat behouden. Bovenaan het overzicht wordt de **totale kostprijs** van de gefilterde nascholingen opgeteld, handig als budgetopvolging.
 - **Extra professionaliseringen**: een gelijkaardig, filterbaar overzicht van alle door personeelsleden zelf toegevoegde professionaliseringen (zie [Eigen nascholingen toevoegen](../eigen_nascholingen_toevoegen)).
 
-Via de knop **Nascholing toevoegen** kan een beheerder ook rechtstreeks een reeds goedgekeurde nascholing aanmaken voor een personeelslid, bijvoorbeeld om een nascholing die buiten Toolbox om al werd goedgekeurd, alsnog te registreren. Deze nascholing doorloopt in dat geval geen goedkeuringsstappen meer en krijgt onmiddellijk de status *Klaar om te volgen*.
+Via de knop **Nascholing toevoegen** kan een beheerder ook rechtstreeks een reeds goedgekeurde nascholing aanmaken voor een personeelslid, bijvoorbeeld om een nascholing die buiten Toolbox om al werd goedgekeurd, alsnog te registreren. Deze nascholing doorloopt in dat geval geen goedkeuringsstappen meer en krijgt onmiddellijk de status *Klaar om te volgen*. Ze staat wel nog op *Nog niet ingeschreven* tot een beheerder ze als ingeschreven markeert.
 
 ---
 
@@ -7472,6 +7491,7 @@ Het aanvragen van een nascholing gebeurt in 3 stappen. Bij elke stap worden de i
   - **Selecteer een adres**: een handig hulpmiddel om snel een eerder gebruikt adres te hergebruiken.
   - **Straat + nummer**, **Postcode** en **Gemeente** (verplicht), **Land** (optioneel).
 - **Datum(s)**: geef minstens één datum in waarop de nascholing doorgaat, met optioneel een beginuur en einduur. Via **Extra datum toevoegen** kan je meerdaagse of periodieke nascholingen met meerdere sessiedata ingeven; verwijder een datum met het vuilnisbakje.
+- **Wegvallende lesuren**: dit onderdeel verschijnt enkel als de gekozen flow gekoppeld is aan de module [Afwezigheden](/afwezigheden). Duid per datum aan welke lesuren wegvallen. Bij een nieuwe datum zijn standaard alle lesuren aangeduid.
 
 ### Stap 2: competenties (domeinen)
 
@@ -7481,7 +7501,8 @@ Koppel de nascholing aan één of meerdere competenties. Kies uit **Mogelijke co
 
 - **Motivatie**: geef aan waarom je deze nascholing wil volgen.
 - **Extra opmerking**: een vrij tekstveld met opmaakmogelijkheden. Als de gekozen flow een omschrijvingsjabloon heeft, wordt dit veld automatisch vooraf ingevuld; je kan de tekst nog aanpassen.
-- **Voeg personen toe**: zoek en voeg collega's toe die samen met jou aan deze nascholing deelnemen. Jijzelf staat standaard bij **Geselecteerde personen** en kan niet verwijderd worden.
+- **Voeg personen toe**: zoek en voeg collega's toe die samen met jou aan deze nascholing deelnemen. Jijzelf staat standaard in de lijst, herkenbaar aan het icoontje 'Aanvrager'. Vraag je de nascholing enkel aan voor collega's, dan kan je jezelf met het vuilnisbakje uit de lijst verwijderen.
+- **In bulk toevoegen**: met het recht **nascholing_beheer** kan je meerdere personeelsleden tegelijk toevoegen. Je kan daarbij zoeken op naam en filteren op instelling.
 
 Klik tot slot op **Aanvraag aanmaken**. Je aanvraag staat dan nog **in opmaak** (een kladversie) en is nog niet zichtbaar voor de goedkeurder(s).
 
@@ -7513,27 +7534,44 @@ Elke nascholing doorloopt een aantal statussen, telkens weergegeven als een gekl
 - **Klaar om te volgen**: de nascholing is definitief goedgekeurd (en, indien van toepassing, de inschrijving bevestigd) en kan gevolgd worden.
 - **Gevolgd**: de laatste sessiedatum (en einduur) van de nascholing is voorbij. Deze status wordt automatisch toegekend.
 
+Bij goedgekeurde nascholingen zie je daarnaast een label **Ingeschreven** of **Nog niet ingeschreven**. Dat staat los van de status: een nascholing die *Klaar om te volgen* is, kan dus nog op *Nog niet ingeschreven* staan. Beweeg met de muis over het label *Ingeschreven* om te zien wanneer de inschrijving werd geregistreerd.
+
 Klik op het statuslabel (behalve bij "in opmaak") om de volledige **historiek** van de aanvraag te raadplegen: elke statuswijziging met datum en uur, de betrokken processtap, wie de actie uitvoerde, en bij een afkeuring de opgegeven reden.
 
 ### Een aanvraag goedkeuren of afkeuren
 
 Ben je als goedkeurder aan de huidige processtap van een nascholing gekoppeld, dan zie je op de detailpagina van die aanvraag de knoppen **Goedkeuren** en **Afkeuren**.
 
-- **Goedkeuren**: is dit de laatste stap van de flow, dan kan je via de schuifbalk **Personeelslid moet zichzelf inschrijven** bepalen of de deelnemer nog zelf zijn inschrijving moet bevestigen (status wordt dan *Klaar om in te schrijven*) of dat de nascholing onmiddellijk *Klaar om te volgen* is. Is er nog een volgende processtap van toepassing, dan gaat de aanvraag automatisch daarnaartoe.
+- **Goedkeuren**: is dit de laatste stap van de flow, dan kan je via de schuifbalk **Personeelslid moet zichzelf inschrijven** bepalen of de deelnemer nog zelf zijn inschrijving moet bevestigen (status wordt dan *Klaar om in te schrijven*) of dat de nascholing onmiddellijk *Klaar om te volgen* is. De standaardstand van deze schuifbalk wordt ingesteld in de flow. Is er nog een volgende processtap van toepassing, dan gaat de aanvraag automatisch daarnaartoe.
 - **Afkeuren**: vul verplicht een **omschrijving** in met de reden van afkeuring. De aanvrager ziet deze reden terug in de historiek van de aanvraag en kan de aanvraag aanpassen en opnieuw indienen.
 
 Bij elke goedkeuring of afkeuring worden de betrokkenen (aanvrager, deelnemers, en eventueel bijkomende ontvangers via een [melding](../voorbereiding_beheer#meldingen-extra-ontvangers-per-actie)) hiervan verwittigd.
 
+#### Een aanvraag naar een andere flow verplaatsen
+
+Als de huidige processtap dit toelaat (zie [Procesverloop](../voorbereiding_beheer#procesverloop-goedkeuringsstappen)), kan je als goedkeurder een aanvraag naar een andere flow verplaatsen. Klik op de detailpagina op het tandwielicoon en kies **Flow wijzigen**. Selecteer de **nieuwe flow** en klik op **Verplaatsen**.
+
+De goedkeuring start dan opnieuw bij de eerste processtap van de nieuwe flow en de goedkeurder(s) van die stap worden verwittigd. De verplaatsing is zichtbaar in de historiek van de aanvraag.
+
 ### Inschrijving bevestigen
 
-Staat een nascholing op **Klaar om in te schrijven**, dan moet de aanvrager zelf nog zijn inschrijving bevestigen via de knop **Inschrijving bevestigen**. Na bevestiging krijgt de nascholing de status **Klaar om te volgen**.
+Staat een nascholing op **Klaar om in te schrijven**, dan moet de aanvrager zelf nog zijn inschrijving bevestigen via de knop **Inschrijving bevestigen** in het overzicht van de module Nascholingen. Na bevestiging krijgt de nascholing de status **Klaar om te volgen** en het label **Ingeschreven**.
+
+#### Markeren als ingeschreven (beheerder)
+
+Ook een beheerder (recht **nascholing_beheer**) kan een goedgekeurde nascholing als ingeschreven markeren, bv. wanneer het secretariaat de inschrijving regelt. Open daarvoor de detailpagina van de nascholing en klik op **Ingeschreven**.
+
+- Stond de nascholing op *Klaar om in te schrijven*, dan krijgt ze meteen de status **Klaar om te volgen**. De aanvrager hoeft de inschrijving dan niet meer zelf te bevestigen.
+- Via de knop **Niet ingeschreven** maak je de markering ongedaan. De status van de nascholing wijzigt daardoor niet.
+
+In **Beheer => Nascholingen** kan je filteren op inschrijving om snel te zien voor welke nascholingen er nog moet worden ingeschreven.
 
 ### Na afloop: attest en evaluatie
 
 Van zodra de laatste sessie van de nascholing voorbij is, krijgt de nascholing automatisch de status **Gevolgd**. Elke deelnemer krijgt dan op de detailpagina volgende mogelijkheden:
 
 - **Attest uploaden**: enkel beschikbaar als de gekoppelde flow instelt dat een aanwezigheidsattest uploadbaar is, en zolang je zelf nog geen attest hebt opgeladen. Klik op **Attest uploaden** en **selecteer het aanwezigheidsattest**.
-- **Evaluatie invullen**: vul een **score** in (0 tot 5 sterren) en, indien de flow een evaluatiesjabloon bevat, het bijhorende **formulier**. Voeg eventueel een **opmerking** toe en klik op **Evaluatie indienen**. Nadien kan je je ingediende evaluatie nog raadplegen (niet meer aanpassen) via **Evaluatie**.
+- **Evaluatie invullen**: enkel beschikbaar als de gekoppelde flow een evaluatie vraagt. Vul een **score** in (0 tot 5 sterren) en, indien de flow een evaluatiesjabloon bevat, het bijhorende **formulier**. Voeg eventueel een **opmerking** toe en klik op **Evaluatie indienen**. Nadien kan je je ingediende evaluatie nog raadplegen (niet meer aanpassen) via **Evaluatie**.
 
 ### Overige acties op een nascholing
 
@@ -7543,7 +7581,8 @@ Via het tandwielicoon (⚙) op de detailpagina van een nascholing zijn, afhankel
 - **Bewerken**: de algemene gegevens van de nascholing aanpassen, zolang de status dit toelaat.
 - **Domeinen aanpassen**: de gekoppelde competenties wijzigen.
 - **Personen aanpassen**: deelnemers toevoegen of verwijderen.
-- **Datums aanpassen**: sessiedata wijzigen, toevoegen of verwijderen.
+- **Datums aanpassen**: sessiedata wijzigen, toevoegen of verwijderen. Is de flow gekoppeld aan afwezigheden, dan pas je hier ook de wegvallende lesuren aan.
+- **Flow wijzigen**: de aanvraag naar een andere flow verplaatsen (enkel voor de goedkeurder van de huidige stap, als die stap dit toelaat).
 - **Verwijderen**: de nascholing volledig verwijderen.
 
 Wie deze acties precies mag uitvoeren, hangt af van de status van de nascholing en van de rol van de gebruiker: de aanvrager/deelnemer (zolang de status dit toelaat), de goedkeurder van de huidige stap (enkel als die stap werd ingesteld met **"Goedkeurders kunnen aanvraag bewerken tijdens goedkeuringsproces"**), of een beheerder met het recht **nascholing_beheer** (ook nog nadat de nascholing is afgerond).
@@ -7593,7 +7632,7 @@ Daaronder vind je twee tabbladen:
 - **Nascholingen**: al je aangevraagde en gevolgde nascholingen.
 - **Extra professionaliseringen**: al je zelf toegevoegde professionaliseringen.
 
-Je kan beide lijsten filteren op status en op periode.
+Je kan de nascholingen filteren op status en beide lijsten op periode. Open je je profiel via de knop **Nascholingsprofiel**, dan staat de statusfilter standaard op *Gevolgd*. Wis die filter om ook je andere nascholingen te zien.
 
 ### Afdrukken
 
