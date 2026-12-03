@@ -1,6 +1,6 @@
 ---
 title: Voorbereiding en beheer
-description: "Module Nascholingen: module activeren, gebruikersrechten, flow aanmaken, goedkeuringsproces, domeinen en subdomeinen, meldingen."
+description: "Module Nascholingen: module activeren, gebruikersrechten, flow aanmaken, goedkeuringsproces, evaluatie, inschrijving, afwezigheden, domeinen en subdomeinen, meldingen."
 ---
 
 Vooraleer personeelsleden een nascholing kunnen aanvragen, moet een beheerder de module voorbereiden: de module activeren, minstens één **flow** (goedkeuringsprocedure) aanmaken en de **competentiedomeinen** instellen.
@@ -48,6 +48,7 @@ Klik op **Processtap toevoegen** en vul in:
 - **Naam van de processtap** (verplicht), bv. "Goedkeuring directie" of "Goedkeuring bestuur".
 - **Goedkeuring vanaf minimumbedrag**: schakel deze schuifbalk in als deze stap enkel moet doorlopen worden wanneer de kostprijs van de aanvraag een bepaald bedrag bereikt. Vul in dat geval het **minimumbedrag** (€) in. Blijft de kostprijs van de aanvraag onder dit bedrag, dan wordt deze stap automatisch overgeslagen.
 - **Goedkeurders kunnen aanvraag bewerken tijdens goedkeuringsproces**: schakel dit in als de goedkeurder(s) van deze stap de gegevens van de aanvraag nog mogen wijzigen (bv. de kostprijs corrigeren) vooraleer ze goed of af te keuren.
+- **Goedkeurder mag de aanvraag naar een andere flow verplaatsen**: schakel dit in als de goedkeurder(s) van deze stap een aanvraag mogen doorschuiven naar een andere flow, bv. wanneer de aanvrager de verkeerde flow koos (zie [Een aanvraag naar een andere flow verplaatsen](../aanvraag_opvolgen#een-aanvraag-naar-een-andere-flow-verplaatsen)).
 - **Voeg goedkeurder toe**: zoek en selecteer één of meerdere personeelsleden die op deze stap een aanvraag mogen goedkeuren of afkeuren.
 
 Je kan meerdere processtappen toevoegen; ze worden na elkaar doorlopen. Een stap kan achteraf nog aangepast of verwijderd worden.
@@ -56,9 +57,27 @@ Je kan meerdere processtappen toevoegen; ze worden na elkaar doorlopen. Een stap
 Een flow met twee stappen: "Goedkeuring directie" (zonder minimumbedrag, dus altijd van toepassing) en "Goedkeuring bestuur" (met minimumbedrag 500 euro). Een aanvraag van 300 euro moet dan enkel door de directie goedgekeurd worden. Een aanvraag van 800 euro moet na goedkeuring door de directie ook nog door het bestuur goedgekeurd worden.
 :::
 
+### Evaluatie
+
+Schakel **Evaluatie vragen na afloop van de nascholing** in als deelnemers na afloop een evaluatie moeten invullen. Deze instelling staat standaard aan. Zet je ze uit, dan krijgen deelnemers de knop **Evaluatie invullen** niet te zien en is ook het evaluatiesjabloon (zie verder) niet zichtbaar bij de flow. Evaluaties die eerder al werden ingediend, blijven raadpleegbaar.
+
+Na afloop van een nascholing ontvangen de deelnemers enkel een bericht over wat er van hen gevraagd wordt: de evaluatie, het aanwezigheidsattest of beide. Wordt er geen van beide gevraagd, dan wordt er geen bericht verstuurd.
+
 ### Aanwezigheidsattest
 
 Schakel **Aanwezigheidsattest is uploadbaar** in als deelnemers, nadat de nascholing is gevolgd, een aanwezigheidsattest moeten/mogen opladen bij hun deelname. Staat deze instelling uit, dan krijgen deelnemers deze mogelijkheid niet te zien.
+
+### Inschrijving
+
+Schakel **Personeelslid moet zichzelf inschrijven (standaard bij goedkeuren)** in als personeelsleden zich in principe zelf moeten inschrijven voor nascholingen binnen deze flow. De schuifbalk **Personeelslid moet zichzelf inschrijven** staat dan bij de laatste goedkeuring automatisch aan. De goedkeurder kan dit per aanvraag nog wijzigen.
+
+### Afwezigheden
+
+Schakel **Koppelen aan afwezigheden** in om de deelnemers van goedgekeurde nascholingen automatisch als afwezig te registreren in de module [Afwezigheden](/afwezigheden).
+
+- Bij het ingeven van de datums duidt de aanvrager aan welke **lesuren wegvallen**.
+- Zodra de nascholing volledig goedgekeurd is, worden de afwezigheden aangemaakt voor alle deelnemers, met als reden 'Nascholing via nascholingenmodule'.
+- Wijzigen nadien de deelnemers, de datums of de wegvallende lesuren, dan worden de afwezigheden mee aangepast. Wordt de nascholing verwijderd, dan vervallen de afwezigheden.
 
 ### Omschrijvingsjabloon
 
@@ -66,7 +85,7 @@ Dit is een tekst (met opmaak) die automatisch wordt ingevuld in het veld **Extra
 
 ### Evaluatiesjabloon
 
-Dit is het evaluatieformulier (met opmaak) dat een deelnemer moet invullen nadat de nascholing als "gevolgd" wordt gemarkeerd. Je kan hier bijvoorbeeld een aantal open vragen of aandachtspunten in kwijt die de school standaard aan personeelsleden wil voorleggen na afloop van een nascholing.
+Dit veld is enkel zichtbaar als **Evaluatie vragen na afloop van de nascholing** aan staat. Het is het evaluatieformulier (met opmaak) dat een deelnemer moet invullen nadat de nascholing als "gevolgd" wordt gemarkeerd. Je kan hier bijvoorbeeld een aantal open vragen of aandachtspunten in kwijt die de school standaard aan personeelsleden wil voorleggen na afloop van een nascholing.
 
 ### Flow archiveren of verwijderen
 
@@ -129,7 +148,7 @@ Een school wil dat de nascholingsverantwoordelijke steeds op de hoogte is van el
 
 Onder **Nascholingen => Beheer => Nascholingen** vindt een beheerder (recht **nascholing_beheer**) een volledig overzicht, ook van aanvragen waar hij zelf geen goedkeurder of deelnemer van is. Dit overzicht bestaat uit twee tabbladen:
 
-- **Aangevraagde nascholingen**: alle nascholingen, met filters op titel, aanvraagjaar, flow, status (*Aangevraagd*, *Goedgekeurd*, *Afgekeurd*, *Gevolgd*), periode en domein/subdomein. Per nascholing zie je de aanvrager, de datums, de status, de kostprijs en het aantal deelnemers. Van zodra een nascholing gevolgd is, zie je ook in één oogopslag hoeveel deelnemers hun evaluatie en/of attest al hebben ingediend (bv. "3/5"). Bovenaan het overzicht wordt de **totale kostprijs** van de gefilterde nascholingen opgeteld, handig als budgetopvolging.
+- **Aangevraagde nascholingen**: alle nascholingen, met filters op titel, aanvraagjaar, flow, status (*Aangevraagd*, *Afgekeurd*, *Gevolgd*, *Goedgekeurd*, *Klaar om in te schrijven*, *Klaar om te volgen*), inschrijving (*Ingeschreven*, *Nog niet ingeschreven*), periode en domein/subdomein. De status *Goedgekeurd* toont alle volledig goedgekeurde nascholingen, dus zowel *Klaar om in te schrijven* en *Klaar om te volgen* als *Gevolgd*. Per nascholing zie je de aanvrager, de datums, de status, de kostprijs en het aantal deelnemers. Bij goedgekeurde nascholingen staat naast de status ook of er al is **ingeschreven** (zie [Markeren als ingeschreven](../aanvraag_opvolgen#markeren-als-ingeschreven-beheerder)). Van zodra een nascholing gevolgd is, zie je ook in één oogopslag hoeveel deelnemers hun evaluatie en/of attest al hebben ingediend (bv. "3/5"), voor zover de flow daarom vraagt. Open je een nascholing en keer je met de terugknop van je browser terug naar het overzicht, dan blijven de filters en de pagina waarop je zat behouden. Bovenaan het overzicht wordt de **totale kostprijs** van de gefilterde nascholingen opgeteld, handig als budgetopvolging.
 - **Extra professionaliseringen**: een gelijkaardig, filterbaar overzicht van alle door personeelsleden zelf toegevoegde professionaliseringen (zie [Eigen nascholingen toevoegen](../eigen_nascholingen_toevoegen)).
 
-Via de knop **Nascholing toevoegen** kan een beheerder ook rechtstreeks een reeds goedgekeurde nascholing aanmaken voor een personeelslid, bijvoorbeeld om een nascholing die buiten Toolbox om al werd goedgekeurd, alsnog te registreren. Deze nascholing doorloopt in dat geval geen goedkeuringsstappen meer en krijgt onmiddellijk de status *Klaar om te volgen*.
+Via de knop **Nascholing toevoegen** kan een beheerder ook rechtstreeks een reeds goedgekeurde nascholing aanmaken voor een personeelslid, bijvoorbeeld om een nascholing die buiten Toolbox om al werd goedgekeurd, alsnog te registreren. Deze nascholing doorloopt in dat geval geen goedkeuringsstappen meer en krijgt onmiddellijk de status *Klaar om te volgen*. Ze staat wel nog op *Nog niet ingeschreven* tot een beheerder ze als ingeschreven markeert.
