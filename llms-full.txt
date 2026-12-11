@@ -12290,6 +12290,8 @@ In deze module kan je per dag een vervangingsrooster opstellen voor de afwezige 
 
 Deze module is eveneens gekoppeld met de module [Activiteiten](/activiteiten) waar leraren uitstappen en andere activiteiten kunnen aanvragen. Afwezige klassen en begeleidende leraren worden automatisch en onmiddellijk gesynchroniseerd met de module Afwezigheden en Vervangingslijsten zodat die info mee op de vervangingsroosters wordt getoond. 
 
+Ook de module [Nascholingen](/nascholingen) levert info aan, op voorwaarde dat in minstens één flow van die module **Koppelen aan afwezigheden** is aangevinkt (zie [Voorbereiding en beheer](/nascholingen/voorbereiding_beheer/#afwezigheden)). Deelnemers aan een goedgekeurde nascholing binnen zo'n flow worden dan automatisch als afwezig geregistreerd in de module Afwezigheden en verschijnen zo ook op de vervangingsroosters.
+
 Herbekijk hier de webinar van 23 juni 2023 i.v.m. de modules Afwezigheden, Vervangingslijsten, Wacht- en Toezichtbeurten, Lessenrooster en Digital signage.
 
 ---
